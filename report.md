@@ -1,5 +1,5 @@
 # Campus Computer Lab Help Desk: Lab Report
-Name: ______  Roll no: ______  Class: 2K26-CS16
+Name: ___Muhammad Tayyab___  Roll no: 616286______  Class: 2K26-CS16
 
 ## 1. Design and why I chose it
 A single HTML page with one stylesheet, a CSV file, an SQLite database and a console Python program. None of them needs extra libraries or a paid service, so the lab staff can run them on any lab PC. The page shows the reporting steps first, with a separate urgent-safety box. It does not collect data, so no personal records are stored.
@@ -7,11 +7,11 @@ A single HTML page with one stylesheet, a CSV file, an SQLite database and a con
 ## 2. Browser evidence
 **200 (success):** `GET /style.css` returns 200. The server found the file and sent it.
 
-[INSERT SCREENSHOT OF THE 200 REQUEST]
+![200 request](shot200.png)
 
 **404 (not found):** Request: `http://localhost:8000/missing-logo.png`, a file that does not exist.
 
-[INSERT SCREENSHOT OF THE 404 REQUEST]
+![404 request](shot404.png)
 
 A 404 does not mean the server is down. The server received the request and replied that this one file was not found. If the server were down, there would be no HTTP status at all, only a "connection refused" or "site can't be reached" error.
 
@@ -50,7 +50,9 @@ Working for the normal case: 600 x 2 = 1200 MB; 2 x 1024 = 2048 MB; (1200 x 8) /
 | Code and version history | GitHub | SaaS | Sharing and review |
 | Linux practice | Ubuntu in VirtualBox on a lab PC | Not hosted (a cloud VM would be IaaS) | Mistakes stay inside the VM; snapshots can restore it |
 
-**View-only test (TO DO, then rewrite as done):** share `devices_clean.csv` as Viewer, check it, then remove the access. [INSERT TWO SCREENSHOTS: shared, removed]
+**View-only test (TO DO, then rewrite as done):** share `devices_clean.csv` as Viewer, check it, then remove the access.**View-only test:** I shared devices_clean.csv as Viewer, then removed the access.
+
+![shared](shared.png) ![removed](removed.png)
 
 | Risk | How to reduce it |
 |---|---|
@@ -59,4 +61,4 @@ Working for the normal case: 600 x 2 = 1200 MB; 2 x 1024 = 2048 MB; (1200 x 8) /
 | Backup missing or out of date when needed | Back up weekly and test a restore |
 
 ## 6. Problem, solution and improvement
-**Problem:** D203 appeared twice and one row had no status. Deleting a row blindly could lose information. **Solution:** I compared both rows, kept the complete one and recorded the assumption. **Improvement:** add a report form that saves tickets in the database, with a date and status for each.
+**Problem:** I was seeing D203 twice and in that one row was showing no status. If I had deleted a row blindly then information could have been lost. **Solution:** I checked both rows and compared them, and keep the complete one and I recorded the assumption. **Improvement:** Add a report form that saves tickets in the database, with a date and status for each.
